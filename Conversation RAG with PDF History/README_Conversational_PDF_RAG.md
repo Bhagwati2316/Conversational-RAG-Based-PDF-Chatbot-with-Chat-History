@@ -2,16 +2,17 @@
 
 An interactive Streamlit application that lets users upload a PDF, ask questions about its contents, and continue the discussion with context-aware follow-up questions.
 
-## Overview
+#### Overview
 
 This project demonstrates a Retrieval-Augmented Generation (RAG) workflow. It extracts text from an uploaded PDF, splits the text into overlapping chunks, creates vector embeddings, and stores them in ChromaDB. When a user asks a question, the application retrieves relevant document content and passes it to a Groq-hosted language model to generate an answer.
 
 The application also uses LangChain message history and a user-provided session ID to maintain conversation context during the active Streamlit session.
 
-DEMO 
+#### DEMO 
 
+<img width="1217" height="692" alt="Screenshot 2026-12-17 155617" src="https://github.com/user-attachments/assets/09feaf8e-d4dc-4846-b27d-506f04b5517b" />
 
-## Features
+#### Features
 
 - **PDF upload:** Upload a PDF through the Streamlit interface.
 - **Text extraction:** Load PDF content with `PyPDFLoader`.
@@ -23,7 +24,7 @@ DEMO
 - **Session-based chat history:** Use `RunnableWithMessageHistory` and a custom session ID to keep separate histories in the running app.
 - **Streamlit UI:** Provide a simple interface for API-key entry, PDF upload, questions, answers, and viewing chat history.
 
-## How It Works
+#### How It Works
 
 1. The user enters a Groq API key and a session ID.
 2. The user uploads a PDF file.
@@ -35,7 +36,7 @@ DEMO
 8. The Groq-hosted LLM generates an answer using the retrieved context and conversation history.
 9. `RunnableWithMessageHistory` stores the messages against the supplied session ID in the application's in-memory session store.
 
-## Architecture
+#### Architecture
 
 ```text
 PDF Upload
@@ -67,7 +68,7 @@ Groq LLM via LangChain
 Contextual Answer + Session Chat History
 ```
 
-## Technology Stack
+#### Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -84,7 +85,7 @@ Contextual Answer + Session Chat History
 
 > **Model note:** The supplied code sets `model='openai/gpt-oss-20b'` in `ChatGroq`. It does not currently select Llama 3.1. Keep the README and resume model name aligned with the model identifier that you actually configure and successfully run through Groq.
 
-## Project Structure
+#### Project Structure
 
 ```text
 Conversational-PDF-RAG/
@@ -96,7 +97,7 @@ Conversational-PDF-RAG/
 └── chroma_db/              # Generated locally; do not commit user document data
 ```
 
-## Prerequisites
+#### Prerequisites
 
 - Python installed
 - Git installed
@@ -112,9 +113,9 @@ ollama pull nomic-embed-text
 
 Keep the Ollama service running while using the application.
 
-## Installation and Setup
+#### Installation and Setup
 
-### 1. Clone the repository
+##### 1. Clone the repository
 
 Replace `YOUR-USERNAME` with your GitHub username:
 
@@ -123,7 +124,7 @@ git clone https://github.com/YOUR-USERNAME/Conversational-PDF-RAG.git
 cd Conversational-PDF-RAG
 ```
 
-### 2. Create and activate a virtual environment
+##### 2. Create and activate a virtual environment
 
 Windows:
 
@@ -139,7 +140,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+##### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -147,7 +148,7 @@ pip install -r requirements.txt
 
 Use a `requirements.txt` that matches the imports and package versions tested in your working application. LangChain package names and import paths can vary between versions.
 
-### 4. Configure the Groq API key
+##### 4. Configure the Groq API key
 
 The supplied application asks for the API key through a password-type Streamlit input. If you change the application to load the key from `.env`, create a local `.env` file using `.env.example` as a template.
 
@@ -160,7 +161,7 @@ GROQ_MODEL=openai/gpt-oss-20b
 
 Never commit your real `.env` file, API key, or private PDFs to GitHub.
 
-### 5. Run the application
+##### 5. Run the application
 
 ```bash
 streamlit run app.py
@@ -168,7 +169,7 @@ streamlit run app.py
 
 Open the local URL shown in the terminal by Streamlit.
 
-## How to Use
+#### How to Use
 
 1. Start the application.
 2. Enter your Groq API key in the app.
@@ -179,7 +180,7 @@ Open the local URL shown in the terminal by Streamlit.
 7. Ask a follow-up question that refers to the previous discussion.
 8. Expand the chat-history section to inspect the messages for the current session.
 
-## Example Questions
+#### Example Questions
 
 After uploading a suitable PDF, try questions such as:
 
@@ -190,7 +191,7 @@ After uploading a suitable PDF, try questions such as:
 
 The answers depend on the content of the PDF provided by the user.
 
-## Configuration and Implementation Notes
+#### Configuration and Implementation Notes
 
 - The current code uses a default session ID of `default-session`; users should provide distinct IDs when they need separate in-memory conversation histories.
 - The current history store is held in `st.session_state.store`. It is not a durable database, so chat history should not be described as permanently saved across server restarts.
@@ -198,7 +199,7 @@ The answers depend on the content of the PDF provided by the user.
 - The code uses a local Ollama embedding model, so Ollama must be installed and running even though Groq handles LLM inference.
 - The exact LangChain imports in the code should be checked against the versions pinned in `requirements.txt` before publishing.
 
-## Limitations and Future Improvements
+#### Limitations and Future Improvements
 
 - Persist chat history in SQLite, PostgreSQL, or Redis so conversations can be restored after an app restart.
 - Avoid repeatedly processing and embedding the same document on Streamlit reruns.
