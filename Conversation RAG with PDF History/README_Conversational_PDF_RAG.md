@@ -10,7 +10,7 @@ The application also uses LangChain message history and a user-provided session 
 
 #### DEMO 
 
-<img width="1217" height="692" alt="Screenshot 2026-12-17 155617" src="https://github.com/user-attachments/assets/09feaf8e-d4dc-4846-b27d-506f04b5517b" />
+<img width="676" height="823" alt="Screenshot 2026-12-17 001056" src="https://github.com/user-attachments/assets/d5f1b84c-65fa-4cc6-88c1-de0c4028211f" />
 
 #### Features
 
