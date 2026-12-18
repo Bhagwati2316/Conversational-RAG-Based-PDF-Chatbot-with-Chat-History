@@ -8,6 +8,9 @@ This project demonstrates a Retrieval-Augmented Generation (RAG) workflow. It ex
 
 The application also uses LangChain message history and a user-provided session ID to maintain conversation context during the active Streamlit session.
 
+DEMO 
+
+
 ## Features
 
 - **PDF upload:** Upload a PDF through the Streamlit interface.
@@ -206,18 +209,10 @@ The answers depend on the content of the PDF provided by the user.
 - Add automated tests for document loading, retrieval, and conversation flows.
 - Deploy the app and include a working demo link and screenshots.
 
-## Security
-
-- Do not upload API keys, `.env` files, private PDFs, or generated vector database contents.
-- Add sensitive files and local runtime folders to `.gitignore`.
-- Do not use a session ID as a substitute for user authentication or authorization.
 
 ## Author
 
-**Your Name**  
-GitHub: `https://github.com/YOUR-USERNAME`  
-LinkedIn: `YOUR-LINKEDIN-URL`
+**Bhagwati Ahirwar**    
+LinkedIn: https://www.linkedin.com/in/bhagwati-ahirwar-691019236/
 
----
 
-If you find this project useful, feel free to star the repository.
